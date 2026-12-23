@@ -19,36 +19,35 @@ const ServiceBlock: React.FC<ServiceBlockProps> = ({title, content, iconLabel}) 
     const icon = (iconLabel: string) => {
         switch(iconLabel) {
             case 'iconLabel1':
-                return <FaStethoscope className='text-8xl text-advancedNavyBlue' />
+                return <FaStethoscope className='text-5xl md:text-6xl text-advancedNavyBlue' />
             case 'iconLabel2':
-                return <FaUniversalAccess className='text-8xl text-advancedNavyBlue' />
+                return <FaUniversalAccess className='text-5xl md:text-6xl text-advancedNavyBlue' />
             case 'iconLabel3':
-                return <FaBed className='text-8xl text-advancedNavyBlue' />
+                return <FaBed className='text-5xl md:text-6xl text-advancedNavyBlue' />
             case 'iconLabel4':
-                return <FaWheelchair className='text-8xl text-advancedNavyBlue' />
+                return <FaWheelchair className='text-5xl md:text-6xl text-advancedNavyBlue' />
             case 'iconLabel5':
-                return <FaUserMd className='text-8xl text-advancedNavyBlue' />
+                return <FaUserMd className='text-5xl md:text-6xl text-advancedNavyBlue' />
             case 'iconLabel6':
-                return <FaRegPlusSquare className='text-8xl text-advancedNavyBlue' />
+                return <FaRegPlusSquare className='text-5xl md:text-6xl text-advancedNavyBlue' />
             case 'iconLabel7':
-                return <FaMedkit className='text-8xl text-advancedNavyBlue' />
+                return <FaMedkit className='text-5xl md:text-6xl text-advancedNavyBlue' />
             case 'iconLabel8':
-                return <FaHandHoldingMedical className='text-8xl text-advancedNavyBlue' />
+                return <FaHandHoldingMedical className='text-5xl md:text-6xl text-advancedNavyBlue' />
             default:
-                return <FaStethoscope className='text-8xl text-advancedNavyBlue' />
+                return <FaStethoscope className='text-5xl md:text-6xl text-advancedNavyBlue' />
         }
     }
 
     return (
-        <div className='flex flex-col w-[100%] min-w-16 px-2 py-5 md:py-2'>
-            <div className='flex flex-col items-center'>
-                <div className='pb-2'>{icon(iconLabel)}</div>
-                <div className='text-3xl md:text-2xl font-arial-bold py-2 text-center'>{title}</div>
+        <div>
+            {/* The icon sits beside the title on phones and above it on larger screens */}
+            <div className='flex items-center gap-4 md:flex-col md:items-start'>
+                <div className='shrink-0'>{icon(iconLabel)}</div>
+                <div className='text-2xl xl:text-xl font-arial-bold'>{title}</div>
             </div>
-            <div className='flex flex-col items-center'>
-                <div className='font-arial-narrow text-lg md:text-xl pt-3 w-[90%] lg:w-[100%]'>{content}</div>
-            </div>
-            
+            {/* pre-line keeps the line breaks written into the service text */}
+            <div className='font-arial-narrow text-lg md:text-xl pt-4 whitespace-pre-line'>{content}</div>
         </div>
     )
 }

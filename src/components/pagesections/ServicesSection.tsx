@@ -46,38 +46,20 @@ const servicesData = [
 
 const ServicesSection: React.FC = () => {
     return (
-        <div id='services' className='section px-5 md:px-20'>
+        <div id='services' className='section px-5 md:px-10 lg:px-20 pb-20'>
             <div className='flex flex-col items-center py-10'>
-                <div className='flex flex-col items-center'>
-                    <h1 className='section-title mb-4'>Services</h1>
-                    <h2 className='text-xl font-arial-narrow md:text-2xl text-gray-800 mb-6'>A Look Into the Many Healthcare Services We Provide</h2>
-                </div>
+                <h1 className='section-title mb-4 text-center'>Services</h1>
+                <h2 className='text-xl font-arial-narrow md:text-2xl text-gray-800 mb-6 text-center'>A Look Into the Many Healthcare Services We Provide</h2>
             </div>
-            <div className='flex flex-col items-center pb-20' >
-                <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-4 pb-5 w-full md:w-3/4 lg:w-2/3'>
-                    {servicesData.map((service, index) => (
-                        index < 4 ? (
-                            <ServiceBlock
-                                key={index}
-                                title={service.title}
-                                content={service.content}
-                                iconLabel={service.iconLabel}
-                            />
-                        ) : null
-                    ))}
-                </div>
-                <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-4 pb-5 w-full md:w-3/4 lg:w-2/3'>
-                    {servicesData.map((service, index) => (
-                        index > 3 ? (
-                            <ServiceBlock
-                                key={index}
-                                title={service.title}
-                                content={service.content}
-                                iconLabel={service.iconLabel}
-                            />
-                        ) : null
-                    ))}
-                </div>
+            <div className='mx-auto grid w-full max-w-xl md:max-w-6xl grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-x-12 gap-y-12 md:gap-y-16'>
+                {servicesData.map((service) => (
+                    <ServiceBlock
+                        key={service.title}
+                        title={service.title}
+                        content={service.content}
+                        iconLabel={service.iconLabel}
+                    />
+                ))}
             </div>
         </div>
     )

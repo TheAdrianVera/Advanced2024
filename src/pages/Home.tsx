@@ -8,6 +8,7 @@ import PageBanner from '../components/pagesections/banners/PageBanner'
 import ReferralFormSection from '../components/pagesections/ReferralFormSection'
 import ContactSection from '../components/pagesections/ContactSection'
 import FeedbackFormSection from '../components/pagesections/FeedbackFormSection'
+import CommercialSection from '../components/pagesections/CommercialSection'
 import ServicesSection from '../components/pagesections/ServicesSection'
 import CoverageAreasSection from '../components/pagesections/CoverageAreasSection'
 
@@ -47,6 +48,7 @@ const Home: React.FC = () => {
         logo={true}
         logoUrl='https://d3978e1lxwwpv4.cloudfront.net/ahsllc_logo.png'
       />
+      <CommercialSection />
       <ServicesSection />
       <CoverageAreasSection />
       <ReferralFormSection />

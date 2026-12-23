@@ -1,11 +1,22 @@
 import React from 'react'
+import ZoomableImage from '../pagecomponents/zoomable-image'
+
+type EventImage = {
+    imgUrl: string
+    alt: string
+    // Photos are cropped to fit their frame. Set this (CSS object-position) if a crop cuts something off.
+    position?: string
+    // For a tall photo that loses too much in the usual 4:3 frame
+    square?: boolean
+}
 
 type CommunityEvent = {
     title: string
     date: string
     description: React.ReactNode
     link?: string
-    images: { imgUrl: string; alt: string }[]
+    // The first image is the large one. The rest sit underneath as thumbnails.
+    images: EventImage[]
 }
 
 // Newest first
@@ -19,6 +30,7 @@ const communityEvents: CommunityEvent[] = [
             {
                 imgUrl: 'https://d3978e1lxwwpv4.cloudfront.net/community-2026/events/blind-awareness-fair-2026-1.jpg',
                 alt: 'Advanced Healthcare table at the 2026 Blind Awareness Fair',
+                square: true,
             },
         ],
     },
@@ -41,20 +53,24 @@ const communityEvents: CommunityEvent[] = [
         link: 'https://www.facebook.com/AHSLLC.ORG/posts/pfbid025ihV9ZrDny3SFJcPdtPW2MJLWej2pJcy5ktDQY3je2hK2sCdWECagB8Hejd3RD49l',
         images: [
             {
-                imgUrl: 'https://d3978e1lxwwpv4.cloudfront.net/community-2026/events/senior-games-2026-1.jpg',
-                alt: 'Advanced Healthcare team member at the Illinois Senior Games',
-            },
-            {
                 imgUrl: 'https://d3978e1lxwwpv4.cloudfront.net/community-2026/events/senior-games-2026-2.jpg',
                 alt: 'Illinois Senior Games tennis players with their medals at Velasco Tennis Center',
+                position: 'center 57%',
+            },
+            {
+                imgUrl: 'https://d3978e1lxwwpv4.cloudfront.net/community-2026/events/senior-games-2026-1.jpg',
+                alt: 'Advanced Healthcare team member at the Illinois Senior Games',
+                position: 'center 30%',
             },
             {
                 imgUrl: 'https://d3978e1lxwwpv4.cloudfront.net/community-2026/events/senior-games-2026-3.jpg',
                 alt: 'Two Illinois Senior Games tennis players with their medals and rackets',
+                position: 'center 60%',
             },
             {
                 imgUrl: 'https://d3978e1lxwwpv4.cloudfront.net/community-2026/events/senior-games-2026-4.jpg',
                 alt: 'Four Illinois Senior Games tennis players with their medals',
+                position: 'center 60%',
             },
         ],
     },
@@ -83,6 +99,8 @@ const communityEvents: CommunityEvent[] = [
             {
                 imgUrl: 'https://d3978e1lxwwpv4.cloudfront.net/community-2026/events/low-vision-fair-2026-1.jpg',
                 alt: 'Advanced Healthcare team members at their Low Vision Fair table',
+                square: true,
+                position: 'bottom',
             },
         ],
     },
@@ -119,6 +137,7 @@ const communityEvents: CommunityEvent[] = [
             {
                 imgUrl: 'https://d3978e1lxwwpv4.cloudfront.net/community-2026/events/easter-egg-hunt-2026-4.jpg',
                 alt: 'Egg hunt participant holding a chocolate bunny',
+                position: 'top',
             },
         ],
     },
@@ -135,6 +154,7 @@ const communityEvents: CommunityEvent[] = [
             {
                 imgUrl: 'https://d3978e1lxwwpv4.cloudfront.net/community-2026/events/christmas-food-baskets-2025-2.jpg',
                 alt: 'Unloading Christmas food boxes from a truck',
+                position: 'center 20%',
             },
             {
                 imgUrl: 'https://d3978e1lxwwpv4.cloudfront.net/community-2026/events/christmas-food-baskets-2025-3.jpg',
@@ -191,12 +211,13 @@ const communityEvents: CommunityEvent[] = [
             {
                 imgUrl: 'https://d3978e1lxwwpv4.cloudfront.net/community-2026/events/kings-daughters-luncheon-2025-3.jpg',
                 alt: "Program for the 77th King's Daughters Style Show and Luncheon",
+                position: 'bottom',
             },
         ],
     },
     {
         title: 'Community Easter Egg Hunt',
-        date: '2024',
+        date: 'March 2024',
         description: (
             <>
                 Thanks to our friends from
@@ -231,10 +252,12 @@ const communityEvents: CommunityEvent[] = [
             {
                 imgUrl: 'https://d3978e1lxwwpv4.cloudfront.net/eastereggy.png',
                 alt: 'Advanced Healthcare Easter Egg Hunt Participants Posing for a Picture',
+                position: 'center 25%',
             },
             {
                 imgUrl: 'https://d3978e1lxwwpv4.cloudfront.net/eastereggz.png',
                 alt: 'Advanced Healthcare Easter Egg Hunt Participants Posing for a Picture and Cheering',
+                position: 'center 30%',
             },
             {
                 imgUrl: 'https://d3978e1lxwwpv4.cloudfront.net/eastereggx.png',
@@ -248,32 +271,73 @@ const communityEvents: CommunityEvent[] = [
     },
 ]
 
+const EventPhoto: React.FC<{ image: EventImage; className: string }> = ({ image, className }) => (
+    <ZoomableImage
+        src={image.imgUrl}
+        alt={image.alt}
+        loading='lazy'
+        style={{ objectPosition: image.position ?? 'center' }}
+        className='h-full w-full object-cover'
+        buttonClassName={`w-full overflow-hidden rounded-lg shadow-md ${className}`}
+    />
+)
+
+const EventPhotos: React.FC<{ images: EventImage[] }> = ({ images }) => {
+    const [lead, ...rest] = images
+
+    // Two photos: landscape and portrait side by side at the same height
+    if (rest.length === 1) {
+        return (
+            <div className='grid grid-cols-[16fr_9fr] gap-2 md:gap-3'>
+                <EventPhoto image={lead} className='aspect-[4/3]' />
+                <EventPhoto image={rest[0]} className='aspect-[3/4]' />
+            </div>
+        )
+    }
+
+    return (
+        <div className='grid gap-2 md:gap-3'>
+            <EventPhoto image={lead} className={lead.square ? 'aspect-square' : 'aspect-[4/3]'} />
+            {rest.length > 0 && (
+                <div className={`grid gap-2 md:gap-3 ${rest.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
+                    {rest.map((image) => (
+                        <EventPhoto key={image.imgUrl} image={image} className={rest.length === 2 ? 'aspect-square' : 'aspect-[4/3]'} />
+                    ))}
+                </div>
+            )}
+        </div>
+    )
+}
+
 const CommunityEventsSection: React.FC = () => {
     return (
-        <div id='community-events' className='section px-5 md:px-20 bg-white pb-20'>
+        <div id='community-events' className='section px-5 md:px-10 lg:px-20 bg-white pb-20'>
             <div className='flex flex-col items-center py-10'>
                 <div className='flex flex-col items-center'>
                     <h1 className='section-title mb-4'>Community Events</h1>
                     <h2 className='text-xl font-arial-narrow md:text-2xl text-gray-800 mb-6 text-center'>Learn more about the community events the Advanced Team puts on!</h2>
                 </div>
             </div>
-            {communityEvents.map((event) => (
-                <div key={`${event.title} ${event.date}`} className='flex flex-col items-center pb-16'>
-                    <h2 className='text-xl font-arial-narrow-rounded md:text-2xl mb-2 underline text-center'>{event.title}</h2>
-                    <p className='text-lg text-gray-600 mb-6'>{event.date}</p>
-                    <p className='text-muted text-lg text-center w-full md:w-3/4 lg:w-2/3'>{event.description}</p>
-                    {event.link && (
-                        <a href={event.link} target='_blank' rel='noreferrer' className='text-lg text-blue-500 hover:text-blue-700 mt-4'>
-                            View on Facebook<span className='sr-only'>: {event.title}, {event.date}</span>
-                        </a>
-                    )}
-                    <div className='flex flex-wrap justify-center gap-4 mt-8'>
-                        {event.images.map((image) => (
-                            <img key={image.imgUrl} src={image.imgUrl} alt={image.alt} loading='lazy' className='h-64 max-w-full object-cover rounded-lg shadow-md transition-transform transform hover:scale-105' />
-                        ))}
+            <div className='mx-auto w-full max-w-xl md:max-w-5xl space-y-14 md:space-y-20'>
+                {communityEvents.map((event, index) => (
+                    <div key={`${event.title} ${event.date}`} className='grid gap-6 md:grid-cols-2 md:gap-10 lg:gap-16 md:items-center'>
+                        {/* Photos switch sides on every other event from tablet up */}
+                        <div className={index % 2 === 1 ? 'md:order-last' : ''}>
+                            <EventPhotos images={event.images} />
+                        </div>
+                        <div>
+                            <p className='text-gray-600 mb-1'>{event.date}</p>
+                            <h2 className='text-2xl lg:text-3xl text-advancedNavyBlue mb-4'>{event.title}</h2>
+                            <p className='text-lg text-gray-800'>{event.description}</p>
+                            {event.link && (
+                                <a href={event.link} target='_blank' rel='noreferrer' className='inline-flex items-center justify-center text-white bg-blue-500 hover:bg-blue-700 px-4 py-2 rounded mt-6'>
+                                    View on Facebook<span className='sr-only'>: {event.title}, {event.date}</span>
+                                </a>
+                            )}
+                        </div>
                     </div>
-                </div>
-            ))}
+                ))}
+            </div>
         </div>
     )
 }

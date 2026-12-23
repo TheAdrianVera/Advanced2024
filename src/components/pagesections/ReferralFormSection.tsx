@@ -53,7 +53,7 @@ const ReferralFormSection: React.FC = () => {
     }
 
     return (
-        <div className='section bg-white'>
+        <div className='section bg-white px-5 md:px-10 lg:px-20'>
             <div className='flex flex-col items-center py-10'>
                 {/* Form Header */}
                 <div>
@@ -71,18 +71,18 @@ const ReferralFormSection: React.FC = () => {
                         <p className='text-lg text-gray-300'>We're working on it right away. Please try again later.</p>
                     </div>
                 ) : (
-                <form ref={form} onSubmit={sendEmail} className="max-w-lg mx-auto">
+                <form ref={form} onSubmit={sendEmail} className="w-full max-w-xl md:max-w-3xl mx-auto">
                     {/* Patient Information */}
-                    <fieldset className="mb-6">
+                    <fieldset className="mb-10">
                         <legend className="text-lg font-semibold mb-4">Patient Information</legend>
-                        <div className="grid grid-cols-1 md:grid-cols-1 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">
                             {/* Patient Name - Requried */}
                             <div>
                                 <label className="block text-sm font-medium text-gray-700">Patient Name *</label>
                                 <input 
                                     type="text" 
                                     name="user_name" 
-                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm h-8 px-3"
+                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm h-10 px-3"
                                     required
                                 />
                             </div>
@@ -92,7 +92,7 @@ const ReferralFormSection: React.FC = () => {
                                 <input 
                                     type="email" 
                                     name="user_email" 
-                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm h-8 px-3"
+                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm h-10 px-3"
                                     required
                                 />
                             </div>
@@ -102,7 +102,7 @@ const ReferralFormSection: React.FC = () => {
                                 <input 
                                     type="text" 
                                     name="user_phone" 
-                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm h-8 px-3"
+                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm h-10 px-3"
                                     required
                                 />
                             </div>
@@ -112,7 +112,7 @@ const ReferralFormSection: React.FC = () => {
                                 <input 
                                     type="text" 
                                     name="user_address" 
-                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm h-8 px-3"
+                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm h-10 px-3"
                                     required
                                 />
                             </div>
@@ -122,7 +122,7 @@ const ReferralFormSection: React.FC = () => {
                                 <input 
                                     type="text" 
                                     name="user_city" 
-                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm h-8 px-3"
+                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm h-10 px-3"
                                     required
                                 />
                             </div>
@@ -132,15 +132,15 @@ const ReferralFormSection: React.FC = () => {
                                 <input 
                                     type="text" 
                                     name="user_physician" 
-                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm h-8 px-3"
+                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm h-10 px-3"
                                 />
                             </div>
                         </div>
                     </fieldset>
                     {/* Referral Details */}
-                    <fieldset className="mb-6">
+                    <fieldset className="mb-10">
                         <legend className="text-lg font-semibold mb-4">Referral Details</legend>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">
                             {/* Type of Care Needed */}
                             <div>
                                 <label className="block text-sm font-medium text-gray-700"> What type of care is needed?</label>
@@ -186,25 +186,25 @@ const ReferralFormSection: React.FC = () => {
                         </div>
                     </fieldset>
                     {/* Additional Information */}
-                    <fieldset className="mb-6">
+                    <fieldset className="mb-10">
                         <legend className="text-lg font-semibold mb-4">Additional Information</legend>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">
                             {/* Emergency Contact Name */}
                             <div>
                                 <label className="block text-sm font-medium text-gray-700">Emergency Contact Name</label>
                                 <input 
                                     type="text" 
                                     name="user_emergency_contact_name"
-                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm h-8 px-3"
+                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm h-10 px-3"
                                 />
                             </div>
                             {/* Emergency Contact Phone */}
-                            <div className='mb-5'>
+                            <div>
                                 <label className="block text-sm font-medium text-gray-700">Emergency Contact Phone</label>
                                 <input 
                                     type="text" 
                                     name="user_emergency_contact_phone"
-                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm h-8 px-3"
+                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm h-10 px-3"
                                 />
                             </div>
                         </div>

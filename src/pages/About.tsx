@@ -90,12 +90,12 @@ const About: React.FC = () => {
     },
     {
       name: 'Christie Chevalier-Goleman',
-      title: 'MSW, Liscensed Clinical Social Worker',
-      imgUrl: nameToPngFileName('Christie Goleman', 'MSW, Liscensed Clinical Social Worker'),
+      title: 'MSW, Licensed Clinical Social Worker',
+      imgUrl: nameToPngFileName('Christie Goleman', 'MSW, Licensed Clinical Social Worker'),
     },
     {
       name: 'Ali Baker',
-      title: 'Register Nurse',
+      title: 'Registered Nurse',
       imgUrl: nameToPngFileName('Ali Baker', 'Register Nurse'),
     },
     {
@@ -168,7 +168,7 @@ const About: React.FC = () => {
   const testimonialList = [
     {
       name: 'Thankful Patient',
-      content: ' I wanted to give a big shout out to the therapist that saw my loved one last Thursday. She has lived at Mary Bryant home for over 30 years and has been struggling. She was very concerned that she was going to have to leave her home because she has declined so much. She needed to meet with the director and was very emotional about needing his help. Our therapist walked in and sat down with us, and just explained that Advanced is here to help do everything possible to keep my loved one at her home, and to make her quality of life even better. It makes me emotional thinking about the team went above and beyond to make her comfortable.'
+      content: 'I wanted to give a big shout out to the therapist that saw my loved one last Thursday. She has lived at Mary Bryant home for over 30 years and has been struggling. She was very concerned that she was going to have to leave her home because she has declined so much. She needed to meet with the director and was very emotional about needing his help. Our therapist walked in and sat down with us, and just explained that Advanced is here to help do everything possible to keep my loved one at her home, and to make her quality of life even better. It makes me emotional thinking about the team went above and beyond to make her comfortable.'
     },
     {
       name: 'Mr. Robert A.',
@@ -176,15 +176,15 @@ const About: React.FC = () => {
     },
     {
       name: 'Mr. Douglas B.',
-      content: 'Every agency staff (members) was professional, understanding, listened and concerned about my health. This type of care is imortant to improving individual health. I will recommend this agency to anyone.'
+      content: 'Every agency staff (members) was professional, understanding, listened and concerned about my health. This type of care is important to improving individual health. I will recommend this agency to anyone.'
     },
     {
       name: 'Ms. Rita K.',
-      content: 'Lynn was an excellent physical therapist. She encouraged me to go to the next step. She was complimentary and always helped me to feel good about myself. I looked forwared to her visits as she was always cheerful and truly cared and attentive to any concerns I may have had.'
+      content: 'Lynn was an excellent physical therapist. She encouraged me to go to the next step. She was complimentary and always helped me to feel good about myself. I looked forward to her visits as she was always cheerful and truly cared and attentive to any concerns I may have had.'
     },
     {
       name: 'Ms. Marianne S.',
-      content: 'The care I received from Advanced Healthcare Services was exceptional from the beginning. The nurse was kind and professional. The therapist, Joe, was also kind and professional. He encouraged me and helped me advanced rapidly during my recovvery processat home. I HIGHLY recommend Advanced.'
+      content: 'The care I received from Advanced Healthcare Services was exceptional from the beginning. The nurse was kind and professional. The therapist, Joe, was also kind and professional. He encouraged me and helped me advance rapidly during my recovery process at home. I HIGHLY recommend Advanced.'
     },
     {
       name: 'A.W. & Family',
