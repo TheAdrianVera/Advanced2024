@@ -4,7 +4,7 @@ import ServiceBlock from '../pagecomponents/service-block'
 const servicesData = [
     {
         title: 'Skilled Nursing',
-        content: `Advanced Healthcare Services, LLC nurses oversee patient progress, and assist the patients and caregivers to understand: \nStages of illness and recovery \nTreatments, diet, and medication, \nSymptoms in Recurring Illness`,
+        content: `Advanced Healthcare Services, LLC nurses oversee patient progress, and assist the patients and caregivers to understand: \nStages of illness and recovery \nTreatments, diet, and medication \nSymptoms in recurring illness`,
         iconLabel: 'iconLabel1',
     },
     {
@@ -13,7 +13,7 @@ const servicesData = [
         iconLabel: 'iconLabel2'
     },
     {
-        title: 'Home Health Aids',
+        title: 'Home Health Aides',
         content: 'Advanced Healthcare Services, LLC employs state certified nurse assistants who are trained to assist patients with their personal care, hygiene, grooming, and activities of daily living.',
         iconLabel: 'iconLabel3'
     },
@@ -24,22 +24,22 @@ const servicesData = [
     },
     {
         title: 'Medical Social Worker',
-        content: 'Advanced Healthcare Services, LLC provides social workers that can provide knowledge and information about community resources. As well as social and emotional support for patients and caregivers.',
+        content: 'Advanced Healthcare Services, LLC provides social workers that can provide knowledge and information about community resources, as well as social and emotional support for patients and caregivers.',
         iconLabel: 'iconLabel5'
     },
     {
         title: 'Occupational Therapy',
-        content: 'Advanced Healthcare Services, LLC evaluates and provide a plan of care in the use of therapeutic , creative self-care activities of daily living and adaption to their living environment.',
+        content: 'Advanced Healthcare Services, LLC evaluates and provides a plan of care in the use of therapeutic, creative self-care activities of daily living and adaptation to their living environment.',
         iconLabel: 'iconLabel6'
     },
     {
         title: 'Speech Therapy',
-        content: `Advanced Healthcare Services, LLC will evaluate and provide treatment for patients to improve their communication skills. Speech Therapists will also evaluate the patient's ability to swallow safe.`,
+        content: `Advanced Healthcare Services, LLC will evaluate and provide treatment for patients to improve their communication skills. Speech Therapists will also evaluate the patient's ability to swallow safely.`,
         iconLabel: 'iconLabel7'
     },
     {
         title: 'Other Services',
-        content: 'Advanced Healthcare Services, LLC upon your request, can coordinate other services such as finding homemakers, companions or sitters.',
+        content: 'Advanced Healthcare Services, LLC, upon your request, can coordinate other services such as finding homemakers, companions or sitters.',
         iconLabel: 'iconLabel8'
     }
 ]

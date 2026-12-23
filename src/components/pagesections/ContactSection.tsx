@@ -14,6 +14,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({whiteAlternate}) => {
 
     const apiKey = import.meta.env.VITE_REACT_APP_GOOGLE_MAPS_API_KEY || ''
     const contactSectionColorStyle = whiteAlternate ? 'bg-white text-advancedNavyBlue' : 'bg-advancedNavyBlue text-white'
+    const linkStyle = whiteAlternate ? 'text-blue-500' : 'text-blue-300'
     const sectionTitleStyle = whiteAlternate ? 'text-black section-title' : 'section-title'
 
     
@@ -36,11 +37,11 @@ const ContactSection: React.FC<ContactSectionProps> = ({whiteAlternate}) => {
                             <h2 className='mb-1 font-bold'>Advanced Healthcare Services LLC.</h2>
                             <p className='pb-3'>3900 Pintail Drive, Suite A <br /> Springfield, IL 62711</p>
                             <h2>Phone:</h2>
-                            <p className='pb-3'><a href='tel:+12177266956' className='text-blue-500'>(217) 726-6956</a></p>
+                            <p className='pb-3'><a href='tel:+12177266956' className={linkStyle}>(217) 726-6956</a></p>
                             <h2>Fax:</h2>
-                            <p className='pb-3'><a href='tel:+12177267082' className='text-blue-500'>(217) 726-7082</a></p>
+                            <p className='pb-3'><a href='tel:+12177267082' className={linkStyle}>(217) 726-7082</a></p>
                             <h2>Email:</h2>
-                            <p className='pb-3'><a href='mailto:info@ahsllc.org' className='text-blue-500'>info@ahsllc.org</a></p>
+                            <p className='pb-3'><a href='mailto:info@ahsllc.org' className={linkStyle}>info@ahsllc.org</a></p>
                             <h2>Hours:</h2>
                             <p>Monday - Friday: 8:00 AM to 4:30 PM</p>
                             <p className='pb-3'>Saturday - Sunday: On Call</p>
