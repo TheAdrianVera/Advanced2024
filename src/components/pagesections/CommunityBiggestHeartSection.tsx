@@ -2,6 +2,36 @@ import React from "react"
 
 const biggestHeartAwards = [
     {
+        name: 'Bridget Cooley with Taylorville Skilled Care',
+        period: 'November Winner',
+        year: '2026',
+        content1: 'We are excited to recognize Bridget Cooley, Social Services Director at Taylorville Skilled Care, as our Quarterly Biggest Heart recipient!',
+        content2: 'Bridget is organized, dedicated, and truly connected to the patients she serves. She goes above and beyond to ensure each patient feels supported and cared for throughout their journey. From coordinating successful discharges to making sure patients are connected with the right resources and services, Bridget works hard to set each individual up for success beyond their time at Taylorville Skilled Care.',
+        link: 'https://www.facebook.com/AHSLLC.ORG/posts/pfbid02RLfgY8YjZktw56nSubXuECAYiz8s5xVySTkmt4PxskzaiBppFeCXposJqtF41DXGl',
+        imgUrl: 'https://d3978e1lxwwpv4.cloudfront.net/community-2026/biggest-heart/bridget-cooley.jpg',
+        imgAlt: 'Biggest Heart Award Winner Bridget Cooley with Taylorville Skilled Care',
+    },
+    {
+        name: 'Tracy Rogers with Addus HomeCare',
+        period: 'March Winner',
+        year: '2026',
+        content1: 'The Biggest Heart Award honors those in our community who lead with love and compassion in caring for our seniors. Caregiver Tracy Rogers with Addus HomeCare is the true definition of that heart.',
+        content2: 'He treats his patients like family, going above and beyond in ways that do not go unnoticed. Our clinicians have witnessed his kindness firsthand and have been raving about him for quite some time. It was a privilege to recognize someone who could not be more deserving of this award.',
+        link: 'https://www.facebook.com/AHSLLC.ORG/posts/pfbid02XqzKZaoAvRhubXZUC78JoPkinYW3emvXDk4QGqhopDr4HfpEkeP2h12ACY7rdhQil',
+        imgUrl: 'https://d3978e1lxwwpv4.cloudfront.net/community-2026/biggest-heart/tracy-rogers.jpg',
+        imgAlt: 'Biggest Heart Award Winner Tracy Rogers with Addus HomeCare',
+    },
+    {
+        name: 'Amber Morrison with The Pointe at Jacksonville',
+        period: 'February Winner',
+        year: '2026',
+        content1: 'Our quarterly Biggest Heart Award was proudly presented to Amber Morrison, Director of Nursing at The Pointe at Jacksonville.',
+        content2: "This award honors individuals in our community who go above and beyond to advocate for at-risk seniors and create meaningful, positive impact. Amber truly leads with compassion, and we're so grateful for her heart for seniors.",
+        link: 'https://www.facebook.com/AHSLLC.ORG/posts/pfbid029qkzfyKn9mdQLqW3pi9DkE9sujVUUziZWidT3qXxWXyYW5se448VN9yjoq7JSfnRl',
+        imgUrl: 'https://d3978e1lxwwpv4.cloudfront.net/community-2026/biggest-heart/amber-morrison.jpg',
+        imgAlt: 'Biggest Heart Award Winner Amber Morrison with The Pointe at Jacksonville',
+    },
+    {
         name:'Lara Bowen with The Villas Senior Care Community',
         period:'September Winner',
         year:'2025',
