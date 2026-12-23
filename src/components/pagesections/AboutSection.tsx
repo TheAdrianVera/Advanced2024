@@ -12,7 +12,7 @@ const aboutData = {
         {
             content1: `Beneficiary's medical condition restricts the ability to leave home without the assistance of another individual or without the assistance of a supportive device.`,
             content2: `The beneficiary's medical condition should restrict the ability to leave home.`,
-            content3: 'If, however, the the beneficiary chooses to leave home frequently, even though leaving home requires a considerable and taxing effort, the beneficiary would not be considered homebound.'
+            content3: 'If, however, the beneficiary chooses to leave home frequently, even though leaving home requires a considerable and taxing effort, the beneficiary would not be considered homebound.'
         },
         {
             content1: 'Beneficiary leaves home only to receive medical treatment that generally cannot be provided in the home.',
@@ -26,49 +26,43 @@ const aboutData = {
 
 const AboutSection: React.FC = () => {
     return (
-        <div id='aboutSection' className='section px-5 md:px-20 bg-white pb-20'>
+        <div id='aboutSection' className='section px-5 md:px-10 lg:px-20 bg-white pb-20'>
             <div className='flex flex-col items-center py-10'>
                 <div className='flex flex-col items-center'>
-                    <h1 className='section-title mb-4'>About Advanced</h1>
-                    <h2 className='text-xl font-arial-narrow md:text-2xl text-gray-800 mb-6'>Learn More About the High Quality Healthcare We Provide</h2>
+                    <h1 className='section-title mb-4 text-center'>About Advanced</h1>
+                    <h2 className='text-xl font-arial-narrow md:text-2xl text-gray-800 mb-6 text-center'>Learn More About the High Quality Healthcare We Provide</h2>
                 </div>
             </div>
-            <div className="flex flex-col items-center pb-20">
-                <video controls poster={aboutData.videoPoster} className='w-full md:w-3/4 lg:w-2/3 rounded-lg shadow-lg'>
+            <div className='mx-auto w-full max-w-xl md:max-w-5xl'>
+                <video controls poster={aboutData.videoPoster} className='mx-auto w-full max-w-4xl rounded-lg shadow-lg'>
                     <source src={aboutData.videoUrl} type='video/mp4' />
                     Your browser does not support the video tag.
                 </video>
-                <div className='flex flex-col sm:flex-row pt-20 w-full md:w-3/4 lg:w-2/3'>
-                    <div className='flex flex-col pb-5 sm:mr-3'>
-                        <h2 className='text-xl font-arial-rounded-bold md:text-2xl text-gray-800 mb-6'>{aboutData.section1Title}</h2>
-                        <p className="mb-2 sm:h-48 lg:h-32 text-lg">{aboutData.section1Para1}</p>
+                <div className='grid gap-10 pt-14 md:grid-cols-2 lg:gap-16'>
+                    <div>
+                        <h2 className='text-xl font-arial-rounded-bold md:text-2xl text-gray-800 mb-4'>{aboutData.section1Title}</h2>
+                        <p className='mb-4 text-lg'>{aboutData.section1Para1}</p>
                         <p className='text-lg'>{aboutData.section1Para2}</p>
                     </div>
-                    <div className='flex flex-col pb-5 sm:ml-3'>
-                        <h2 className='text-xl font-arial-rounded-bold md:text-2xl text-gray-800 mb-6'>{aboutData.section2Title}</h2>
-                        <p className='mb-2 sm:h-48 lg:h-32 text-lg'>{aboutData.section2Para1}</p>
+                    <div>
+                        <h2 className='text-xl font-arial-rounded-bold md:text-2xl text-gray-800 mb-4'>{aboutData.section2Title}</h2>
+                        <p className='mb-4 text-lg'>{aboutData.section2Para1}</p>
                         <p className='text-lg'>{aboutData.section2Para2}</p>
                     </div>
                 </div>
-            </div>
-            <div className='flex flex-col items-center'>
-                <h2 className='text-xl font-arial-rounded-bold md:text-2xl text-gray-800 mb-6'>{aboutData.section3Title}</h2>
-                <div className='md:w-3/4 lg:w-2/3'> 
-                    <h3 className='text-lg font-arial-rounded-bold text-gray-800 mb-6'>{aboutData.section3SubTitle}</h3>
+                <div className='mx-auto max-w-3xl pt-20 pb-10 text-center'>
+                    <h2 className='text-xl font-arial-rounded-bold md:text-2xl text-gray-800 mb-4'>{aboutData.section3Title}</h2>
+                    <h3 className='text-lg font-arial-rounded-bold text-gray-800'>{aboutData.section3SubTitle}</h3>
                 </div>
-                <div className='flex flex-col mt-5 w-full md:w-3/4 lg:w-2/3'>
+                <div className='space-y-12'>
                     {aboutData.section3Criteria.map((criteria, index) => (
-                        <div key={index} className='flex flex-col w-full lg:flex-row lg:pb-10'>
-                            <div className='flex flex-col p-6 bg-advancedNavyBlue rounded-lg shadow-lg mb-2 w-full lg:w-1/2'>
-                                <div className='flex flex-col items-center'>
-                                    <h3 className='text-xl font-arial-rounded-bold text-white mb-6'>Criteria {index + 1}</h3>
-                                </div>
-                                <p className='text-gray-100 text-lg pb-2'>{`1. ${criteria.content1}`}</p>
-                                <p className='text-gray-100 text-lg pb-2'>{`2. ${criteria.content2}`}</p>
+                        <div key={index} className='grid gap-6 lg:grid-cols-2 lg:gap-16 lg:items-center'>
+                            <div className='p-6 md:p-8 bg-advancedNavyBlue rounded-lg shadow-lg'>
+                                <h3 className='text-xl font-arial-rounded-bold text-white mb-4'>Criteria {index + 1}</h3>
+                                <p className='text-gray-100 text-lg mb-4'>{`1. ${criteria.content1}`}</p>
+                                <p className='text-gray-100 text-lg'>{`2. ${criteria.content2}`}</p>
                             </div>
-                            <div className='p-6 mb-5 md:mb-10 w-full lg:w-1/2 lg:flex lg:flex-col lg:justify-center'>
-                                <p className='text-lg '>{`${criteria.content3}`}</p>
-                            </div>
+                            <p className='text-lg'>{criteria.content3}</p>
                         </div>
                     ))}
                 </div>
